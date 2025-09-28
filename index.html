@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>The Impossibility of [...] Reflections</title>
+</head>
+<body>
+
+<h1>the questionnaire</h1>
+
+<form id="quiz-form">
+
+<!-- klausimas 1 -->
+<h3>Which emoji represents you today?</h3>
+<input type="checkbox" name="q1" value='<a href="https://maps.app.goo.gl/h3H1DggFRfcZjpAQ6" target="_blank">Ex-vine</a>'>:-ss (nail biting)<br>
+<input type="checkbox" name="q1" value='<a href="https://maps.app.goo.gl/Y4wtPyXanC9KCdAh9" target="_blank">Knock off Christo</a>'><):) (cowboy)<br>
+<input type="checkbox" name="q1" value='<a href="https://maps.app.goo.gl/azF64szcqXyWum558" target="_blank">Learning the alphabet (every second letter though)</a>'>#-o (d’oh!)<br><br>
+
+<!-- klausimas 2 -->
+<h3>Which is scarier?</h3>
+<input type="checkbox" name="q2" value='<a href="https://maps.app.goo.gl/jjy7YjKASVy5JPyD8" target="_blank">Cool stick</a>'>A moose running towards you<br>
+<input type="checkbox" name="q2" value='<a href="https://maps.app.goo.gl/XEHC4AmiNbKL9NMLA" target="_blank">Tiny reflection</a>'>A moose running away from you<br>
+<input type="checkbox" name="q2" value='<a href="https://maps.app.goo.gl/KgWRhCPs6GRT3bEt6" target="_blank">Silent marsh</a>'>Trying a berry you kind of know and it tastes differently than in a description you read<br><br>
+
+<!-- klausimas 3 -->
+<h3>Which car window tint visibility mode is the most acceptable to you?</h3>
+<input type="checkbox" name="q3" value='<a href="https://maps.app.goo.gl/bp1U23GehdtpzRkb6" target="_blank">Sunset windows</a>'>Fully darkened car windows<br>
+<input type="checkbox" name="q3" value='<a href="https://maps.app.goo.gl/Uo9EVwnSUxgkCfS77" target="_blank">Pink sky window view</a>'>Semi-darkened car windows<br>
+<input type="checkbox" name="q3" value='<a href="https://maps.app.goo.gl/yn58tFjHETzXGBsy9" target="_blank">Clear sky window view</a>'>Untinted car windows<br><br>
+
+<!-- klausimas 4 -->
+<h3>What would you do if your neighbors’ and your eyes meet when you are watching them through the window (even if accidentally)?</h3>
+<input type="checkbox" name="q4" value='<a href="https://maps.app.goo.gl/nJ9JVZ6uSHdSEg7m9" target="_blank">Stained glass window</a>'>You would quickly duck<br>
+<input type="checkbox" name="q4" value='<a href="https://maps.app.goo.gl/PPG6yCAa85uDzeHF9" target="_blank">Save the Last Dance</a>'>You would look away and pretend to move as if you were doing something else<br>
+<input type="checkbox" name="q4" value='<a href="https://maps.app.goo.gl/CeLL7hjDf1nLjjfEA" target="_blank">Framework</a'>You would wave<br><br>
+
+<!-- klausimas 5 -->
+<h3>Which of the following you would rather experience once a month for the rest of your life?</h3>
+<input type="checkbox" name="q5" value='<a href="https://maps.app.goo.gl/2ZPu1xkBZdyp7JXg9" target="_blank">Look for the sun (or the reflection)</a>'>The wind blows off your hat into the water<br>
+<input type="checkbox" name="q5" value='<a href="https://maps.app.goo.gl/AFHZn3rKpf7nRYMa7" target="_blank">Butterfly exhibition</a>'>The seagull takes your lunch (even indoors)<br>
+<input type="checkbox" name="q5" value='<a href="https://maps.app.goo.gl/2e2fPBHYJZFZ6swf9" target="_blank">Broken window</a>'>You step on a cracked moving pavement tile that then splashes the back of your shoes and pants and your socks feel kind of wet in the back for the rest of the day<br><br>
+
+<!-- klausimas 6 -->
+<h3>What is your criteria for choosing the one perfect tomato in the supermarket?</h3>
+<input type="checkbox" name="q6" value='<a href="https://maps.app.goo.gl/dPsKTFQ1bFqAZwQZ9" target="_blank">Pansy garden</a>'>It has to be shiny and bright<br>
+<input type="checkbox" name="q6" value='<a href="https://maps.app.goo.gl/YjSWwck7HLi6z6LZ7" target="_blank">Construction material product placement</a>'>It has to be the most round from the bunch<br>
+<input type="checkbox" name="q6" value='<a href="https://maps.app.goo.gl/nbur5bu4TBzsWZ8H6" target="_blank">Vintage market</a>'>It has to be squishy and soft<br><br>
+
+<!-- klausimas 7 -->
+<h3>You can walk only one way out of the following every weekday 12 - 8 AM, which do you choose:</h3>
+<input type="checkbox" name="q7" value='<a href="https://maps.app.goo.gl/GHt16XR6q19A6QWo7" target="_blank">Sanded down graffiti</a>'>One step forward and two steps back<br>
+<input type="checkbox" name="q7" value='<a href="https://maps.app.goo.gl/btDWcutcUzAz8cH49" target="_blank">In/Out</a>'>Two steps forward and one step back<br>
+<input type="checkbox" name="q7" value='<a href="https://maps.app.goo.gl/VhGUZ947WxKGoxNcA" target="_blank">Stairs to nowhere</a>'>Always skipping<br><br>
+
+</form>
+
+<div id="answers-display" style="display: none;"></div>
+
+<button type="button" onclick="showAnswers()">Thank you, that's enough</button>
+
+<!-- Upload + Gallery -->
+<div id="upload-section" style="display:none; margin-top:30px;">
+  <h2>Upload your photo</h2>
+  <label for="gallerySelect">Choose gallery:</label>
+  <select id="gallerySelect"></select>
+  <br><br>
+  <input id="file" type="file" accept="image/*" />
+  <button id="upload">Upload</button>
+  <div id="galleries"></div>
+</div>
+
+<script type="module">
+  import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+  const SUPABASE_URL = 'https://acsvujwfeohqqnchifyo.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFjc3Z1andmZW9ocXFuY2hpZnlvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTg4MTA5MDYsImV4cCI6MjA3NDM4NjkwNn0.aCveO4osxz57H7gZWS_8gIBIyO32Phc-t2Fu2HdwGw8';
+  const BUCKET = 'public-photos';
+
+  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  let chosenAnswers = [];
+
+  async function listImages(folder, folderLabel) {
+    const { data, error } = await supabase.storage.from(BUCKET).list(folder, {
+      limit: 50,
+      sortBy: { column: 'name', order: 'desc' }
+    });
+
+    const galleryContainer = document.getElementById(`gallery-${folder}`);
+    galleryContainer.innerHTML = '';
+
+    if (error) {
+      galleryContainer.textContent = 'Error: ' + error.message;
+      return;
+    }
+
+    if (data.length === 0) {
+      galleryContainer.style.display = 'none';
+      return;
+    }
+
+    if (!localStorage.getItem('galleryUnlocked')) {
+      galleryContainer.style.display = 'none';
+      return;
+    }
+
+    galleryContainer.style.display = 'block';
+    data.forEach(item => {
+      const url = `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${encodeURIComponent(folder)}/${encodeURIComponent(item.name)}`;
+      const img = document.createElement('img');
+      img.src = url;
+      img.style.maxWidth = '200px';
+      img.style.margin = '8px';
+      galleryContainer.appendChild(img);
+    });
+  }
+
+  document.getElementById('upload').addEventListener('click', async () => {
+    const input = document.getElementById('file');
+    const select = document.getElementById('gallerySelect');
+    if (!input.files || input.files.length === 0) return alert('Select a file');
+    if (!select.value) return alert('Choose a gallery first');
+
+    const file = input.files[0];
+    const filename = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9_.-]/g,'_')}`;
+    const folder = select.value.replace(/<[^>]*>?/gm, '').replace(/\s+/g, '_');
+    const path = `${folder}/${filename}`;
+
+    const { error } = await supabase.storage.from(BUCKET).upload(path, file, {
+      cacheControl: '3600',
+      upsert: false
+    });
+
+    if (error) {
+      alert('Upload error: ' + error.message);
+    } else {
+      alert('your data has been stolen successfully !');
+      localStorage.setItem('galleryUnlocked', 'true');
+      for (const answer of chosenAnswers) {
+        const folderName = answer.replace(/<[^>]*>?/gm, '').replace(/\s+/g, '_');
+        listImages(folderName, answer);
+      }
+    }
+  });
+
+  window.showAnswers = function() {
+    const inputs = document.getElementsByTagName('input');
+    chosenAnswers = [];
+    for (let i = 0; i < inputs.length; i++) {
+      if ((inputs[i].type === 'radio' || inputs[i].type === 'checkbox') && inputs[i].checked) {
+        chosenAnswers.push(inputs[i].value);
+      }
+    }
+
+    document.getElementById('quiz-form').style.display = 'none';
+    document.getElementById('answers-display').style.display = 'block';
+
+    let answerList = "<ul>";
+    for (let j = 0; j < chosenAnswers.length; j++) {
+      answerList += "<li>" + chosenAnswers[j] + "</li>";
+    }
+    answerList += "</ul>";
+    document.getElementById('answers-display').innerHTML = 'Your route goes through: ' + answerList;
+
+    document.getElementById('upload-section').style.display = 'block';
+
+    const select = document.getElementById('gallerySelect');
+    select.innerHTML = '';
+    chosenAnswers.forEach(answer => {
+      const opt = document.createElement('option');
+      opt.value = answer;
+      opt.textContent = answer.replace(/<[^>]*>?/gm, '');
+      select.appendChild(opt);
+    });
+
+    const galleriesDiv = document.getElementById('galleries');
+    galleriesDiv.innerHTML = '';
+    for (const answer of chosenAnswers) {
+      const folder = answer.replace(/<[^>]*>?/gm, '').replace(/\s+/g, '_');
+      const section = document.createElement('div');
+      section.innerHTML = `<h3>${answer}</h3><div id="gallery-${folder}" style="display:none;"></div>`;
+      galleriesDiv.appendChild(section);
+      listImages(folder, answer);
+    }
+  }
+</script>
+
+</body>
+</html>
